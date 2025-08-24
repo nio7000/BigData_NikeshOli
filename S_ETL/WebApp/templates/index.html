@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}IMDb Analytics — Dashboard{% endblock %}
+{% block content %}
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="rounded-2xl border border-slate-800 p-4">
+      <div class="text-xs text-slate-400">Movies</div>
+      <div class="text-2xl font-semibold">{{ movies }}</div>
+    </div>
+    <div class="rounded-2xl border border-slate-800 p-4">
+      <div class="text-xs text-slate-400">Movie–Genre Rows</div>
+      <div class="text-2xl font-semibold">{{ genres }}</div>
+    </div>
+    <div class="rounded-2xl border border-slate-800 p-4">
+      <div class="text-xs text-slate-400">DB</div>
+      <div class="text-sm mt-1 text-slate-300">PostgreSQL (imdb)</div>
+    </div>
+    <div class="rounded-2xl border border-slate-800 p-4">
+      <div class="text-xs text-slate-400">Dash Source</div>
+      <div class="text-sm mt-1 text-slate-300">Superset</div>
+    </div>
+  </section>
+
+  <div class="rounded-2xl border border-slate-800 overflow-hidden">
+    <iframe
+      src="{{ superset_url }}"
+      class="w-full"
+      style="height: 80vh"
+      referrerpolicy="no-referrer-when-downgrade"
+      allow="clipboard-read; clipboard-write; fullscreen"
+      loading="eager">
+    </iframe>
+  </div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Data Preview — IMDb Analytics{% endblock %}
+{% block content %}
+  <h1 class="text-lg font-semibold mb-4">Top 20 by Rating (sample)</h1>
+  <div class="overflow-x-auto rounded-2xl border border-slate-800">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-800/50">
+        <tr>
+          <th class="px-3 py-2 text-left">Title</th>
+          <th class="px-3 py-2 text-left">Year</th>
+          <th class="px-3 py-2 text-left">Primary Genre</th>
+          <th class="px-3 py-2 text-left">IMDb Rating</th>
+          <th class="px-3 py-2 text-left">Runtime (min)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr class="odd:bg-slate-900 even:bg-slate-800/30">
+          <td class="px-3 py-2">{{ r.title }}</td>
+          <td class="px-3 py-2">{{ r.released_year }}</td>
+          <td class="px-3 py-2">{{ r.primary_genre }}</td>
+          <td class="px-3 py-2">{{ "%.1f"|format(r.imdb_rating) if r.imdb_rating is not none else "" }}</td>
+          <td class="px-3 py-2">{{ r.runtime_min }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}About — IMDb Analytics{% endblock %}
+{% block content %}
+  <h1 class="text-lg font-semibold mb-4">About this Project</h1>
+  <div class="prose prose-invert max-w-none">
+    <p>
+      This app demonstrates an end-to-end analytics stack on the IMDb Top 1000 dataset:
+      <strong>Python + PySpark</strong> ETL → <strong>PostgreSQL</strong> curated tables →
+      <strong>Apache Superset</strong> dashboard embedded here.
+    </p>
+    <ul>
+      <li><strong>Tables:</strong> <code>imdb_movies</code>, <code>imdb_movie_genres</code></li>
+      <li><strong>Charts:</strong> Top Genres (pie), Runtime vs. Rating (scatter), Movies by Year (bar), plus filters</li>
+      <li><strong>Tech:</strong> Python, PySpark, PostgreSQL, Superset, Conda, Flask</li>
+    </ul>
+  </div>
+{% endblock %}
